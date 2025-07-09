@@ -4,7 +4,7 @@ The mod's configuration can be edited in the `dRandomSpawn.toml` file, located i
 
 ---
 
-### `MaxDistance`
+### `maxDistance`
 This setting controls the maximum radius (in blocks) from the world spawn that a new player can be randomly teleported. This primarily applies to a player's very first join. Higher values may slightly increase the search time for a safe location.
 
 *   **Default:** `500`
@@ -12,7 +12,7 @@ This setting controls the maximum radius (in blocks) from the world spawn that a
 
 ---
 
-### `MaxTries`
+### `maxTries`
 This defines the maximum number of times the mod will attempt to find a safe spawn location within the `MaxDistance` radius. If all attempts fail, the player will be sent to the default world spawn.
 
 *   **Default:** `10`
