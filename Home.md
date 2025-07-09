@@ -5,41 +5,49 @@ The mod's configuration can be edited in the `dRandomSpawn.toml` file, located i
 ---
 
 ### `MaxDistance`
-This setting controls the maximum radius (in blocks) from the original spawn point where a new, random location will be chosen.
+This setting controls the maximum radius (in blocks) from the world spawn that a new player can be randomly teleported. This primarily applies to a player's very first join. Higher values may slightly increase the search time for a safe location.
 
 *   **Default:** `500`
-*   **Range:** `1` to `10000`
+*   **Range:** `1` to `30000`
 
 ---
 
 ### `MaxTries`
-This is the number of times the mod will attempt to find a safe spawn location within the `MaxDistance` radius. If all attempts fail, the player will be sent to the default world spawn.
+This defines the maximum number of times the mod will attempt to find a safe spawn location within the `MaxDistance` radius. If all attempts fail, the player will be sent to the default world spawn.
 
-*   **Default:** `5`
-*   **Range:** `1` to `20`
+*   **Default:** `10`
+*   **Range:** `1` to `50`
 
 ---
 
-### `biome Blacklist`
-A list of biome IDs where players should **not** be spawned. This is useful for preventing spawns in oceans, dangerous modded biomes, or any other area you wish to exclude.
+### `useSpectatorLock`
+If set to `true`, a player will be temporarily switched to spectator mode while the mod searches for a safe spawn location on their first join. This prevents them from moving and interacting with the world, and can also help hide world loading, providing a smoother transition.
 
-*   **Default:** `["mod1:biome2", "mod3:biome4"]` (example placeholders)
+*   **Default:** `true`
+*   **Type:** Boolean (`true` or `false`)
+
+---
+
+### `biomeBlacklist`
+A list of biome resource locations where new players are not allowed to spawn. This is useful for preventing spawns in oceans, dangerous modded biomes, or any other area you wish to exclude.
+
+*   **Default:** (empty list) `[]`
 *   **Format:** The list must contain strings in the format `"modid:biome_name"`.
 
 Example:
 ```toml
-"biome Blacklist" = ["minecraft:ocean", "minecraft:deep_ocean", "biomesoplenty:wasteland"]
+biomeBlacklist = ["minecraft:ocean", "minecraft:deep_ocean", "biomesoplenty:wasteland"]
 ```
 
 ---
 
-### `block Blacklist`
-A list of block IDs that a player should **not** spawn on top of. The mod checks the block directly under the player's feet.
+### `blockBlacklist`
+A list of block resource locations that players cannot spawn directly on top of. The mod checks the block directly under the player's feet. This is useful for preventing spawns on dangerous blocks.
 
-*   **Default:** `["minecraft:magma_block", "minecraft:cactus", "minecraft:lava"]`
+*   **Default:** `["minecraft:magma_block", "minecraft:cactus", "minecraft:lava", "minecraft:sweet_berry_bush"]`
 *   **Format:** The list must contain strings in the format `"modid:block_name"`.
 
 Example:
 ```toml
-"block Blacklist" = ["minecraft:magma_block", "minecraft:cactus", "minecraft:lava", "minecraft:sweet_berry_bush"]
+blockBlacklist = ["minecraft:magma_block", "minecraft:cactus", "minecraft:lava", "minecraft:sweet_berry_bush"]
 ```
